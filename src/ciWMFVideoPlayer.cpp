@@ -4,6 +4,7 @@
 #include "cinder/app/App.h"
 #include "cinder/gl/Texture.h"
 #include "cinder/Log.h"
+#include "cinder/msw/CinderMsw.h"
 
 using namespace std;
 using namespace ci;
@@ -129,12 +130,10 @@ bool ciWMFVideoPlayer::loadMovie( const fs::path& filePath, const string& audioD
 	//CI_LOG_I( "Videoplayer[" << mId << "] loading " << name );
 
 	HRESULT hr = S_OK;
-	string s = filePath.string();
-	std::wstring w( s.length(), L' ' );
-	std::copy( s.begin(), s.end(), w.begin() );
-
-	std::wstring a( audioDevice.length(), L' ' );
-	std::copy( audioDevice.begin(), audioDevice.end(), a.begin() );
+	// UTF-8 -> UTF-16: a byte-by-byte copy broke any accented character, so an audio device
+	// name like "Haut-parleurs (…)" on a French Windows never matched and WMF used the default
+	std::wstring w = filePath.wstring();
+	std::wstring a = ci::msw::toWideString( audioDevice );
 
 	hr = mPlayer->OpenURL( w.c_str(), a.c_str() );
 
