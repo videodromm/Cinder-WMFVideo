@@ -44,6 +44,18 @@ namespace MediaFoundationSamples
 
         typedef Pair<Key, Value> pair_type;
 
+        // members of a dependent base: named here for C++20 / permissive- (two-phase lookup)
+        typedef List<pair_type> base_type;
+        typedef typename base_type::Node Node;
+        typedef typename base_type::POSITION POSITION;
+        using base_type::m_anchor;
+        using base_type::m_count;
+        using base_type::Front;
+        using base_type::InsertBack;
+        using base_type::InsertAfter;
+        using base_type::RemoveItem;
+        using base_type::GetItemPos;
+
     public:
 
         TinyMap()

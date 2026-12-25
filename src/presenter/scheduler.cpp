@@ -120,8 +120,11 @@ HRESULT Scheduler::StartScheduler(IMFClock *pClock)
         CHECK_HR(hr = HRESULT_FROM_WIN32(GetLastError()));
     }
 
-    HANDLE hObjects[] = { m_hThreadReadyEvent, m_hSchedulerThread };
-    DWORD dwWait = 0;
+    // declared without initializers: CHECK_HR's goto jumps over them
+    HANDLE hObjects[2];
+    DWORD dwWait;
+    hObjects[0] = m_hThreadReadyEvent;
+    hObjects[1] = m_hSchedulerThread;
 
     // Wait for the thread to signal the "thread ready" event.
     dwWait = WaitForMultipleObjects(2, hObjects, FALSE, INFINITE);  // Wait for EITHER of these handles.

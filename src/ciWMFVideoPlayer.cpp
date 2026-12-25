@@ -39,7 +39,7 @@ ciWMFVideoPlayer::ScopedVideoTextureBind::~ScopedVideoTextureBind()
 
 ciWMFVideoPlayer* findPlayers( HWND hwnd )
 {
-	for each( PlayerItem e in g_WMFVideoPlayers ) {
+	for( const PlayerItem& e : g_WMFVideoPlayers ) {
 		if( e.first == hwnd ) { return e.second; }
 	}
 

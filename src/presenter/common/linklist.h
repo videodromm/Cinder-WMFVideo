@@ -305,7 +305,8 @@ namespace MediaFoundationSamples
         // Clear: Clears the list. (Does not delete or release the list items.)
         virtual void Clear()
         {
-            Clear<NoOp<T>>(NoOp<T>());
+            NoOp<T> noOp;
+            Clear<NoOp<T>>(noOp);
         }
 
 
@@ -428,7 +429,8 @@ namespace MediaFoundationSamples
 
         void Clear()
         {
-            List<Ptr>::Clear(ComAutoRelease());
+            ComAutoRelease release;
+            List<Ptr>::Clear(release);
         }
 
         ~ComPtrList()

@@ -211,8 +211,10 @@ HRESULT CPlayer::OpenMultipleURL( vector<const WCHAR*>& urls )
 		CHECK_HR( hr );
 	}
 
-	int nUrl = urls.size();
-	int nPresenters = mEVRPresenters.size();
+	// declared without initializers: CHECK_HR's goto jumps over them
+	int nUrl, nPresenters;
+	nUrl = urls.size();
+	nPresenters = mEVRPresenters.size();
 
 	for( int i = nPresenters; i < nUrl; i ++ ) {
 		EVRCustomPresenter* presenter = new EVRCustomPresenter( hr );
